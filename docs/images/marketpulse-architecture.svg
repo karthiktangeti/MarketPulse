@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">MarketPulse application architecture</title>
+  <desc id="desc">React browser clients connect to an Express REST and Socket.IO backend. The backend validates identity and role, runs module services, and accesses MongoDB. A separately consented demo website sends activity through public tracking endpoints.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#eef7f5"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity=".10"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <marker id="tealArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#0f172a}.title{font-size:30px;font-weight:750}.subtitle{font-size:15px;fill:#475569}.head{font-size:18px;font-weight:700;fill:#fff}.body{font-size:14px;fill:#334155}.small{font-size:12px;fill:#475569}.label{font-size:12px;font-weight:700;letter-spacing:.06em;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="24" fill="url(#bg)"/>
+  <text x="52" y="58" class="title">MarketPulse architecture</text>
+  <text x="52" y="85" class="subtitle">Role-aware B2B workspace and consent-based demo tracking · modular monolith</text>
+
+  <g filter="url(#shadow)">
+    <rect x="54" y="145" width="270" height="185" rx="18" fill="#fff" stroke="#dbe5f2"/>
+    <rect x="54" y="145" width="270" height="48" rx="18" fill="url(#blue)"/>
+    <path d="M54 175h270v18H54z" fill="url(#blue)"/>
+    <text x="78" y="176" class="head">Workspace client</text>
+    <text x="78" y="222" class="body">React · Vite · React Router</text>
+    <text x="78" y="248" class="body">Redux Toolkit · Axios</text>
+    <text x="78" y="274" class="body">Companies · Contacts · Leads</text>
+    <text x="78" y="300" class="body">Campaigns · Analytics · Tasks</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="54" y="390" width="270" height="160" rx="18" fill="#fff" stroke="#cce9e4"/>
+    <rect x="54" y="390" width="270" height="48" rx="18" fill="url(#teal)"/>
+    <path d="M54 420h270v18H54z" fill="url(#teal)"/>
+    <text x="78" y="421" class="head">Demo website</text>
+    <text x="78" y="468" class="body">Consent-controlled tracking</text>
+    <text x="78" y="494" class="body">Server-issued site/session proof</text>
+    <text x="78" y="520" class="body">Six allowlisted event types</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="455" y="190" width="330" height="300" rx="20" fill="#fff" stroke="#dbe5f2"/>
+    <rect x="455" y="190" width="330" height="52" rx="20" fill="#172554"/>
+    <path d="M455 222h330v20H455z" fill="#172554"/>
+    <text x="481" y="224" class="head">Express API · Node.js</text>
+    <text x="481" y="272" class="label">REQUEST BOUNDARY</text>
+    <text x="481" y="298" class="body">Authentication · CSRF · RBAC</text>
+    <text x="481" y="324" class="body">Zod validation · safe errors</text>
+    <line x1="481" y1="344" x2="758" y2="344" stroke="#e2e8f0"/>
+    <text x="481" y="372" class="label">MODULE SERVICES</text>
+    <text x="481" y="398" class="body">Accounts · CRM · campaigns</text>
+    <text x="481" y="424" class="body">Tracking · scoring · analytics</text>
+    <text x="481" y="450" class="body">Tasks · notifications</text>
+    <text x="481" y="474" class="small">REST API + authenticated Socket.IO</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="914" y="224" width="232" height="225" rx="18" fill="#fff" stroke="#dbe5f2"/>
+    <rect x="914" y="224" width="232" height="50" rx="18" fill="#166534"/>
+    <path d="M914 255h232v19H914z" fill="#166534"/>
+    <text x="942" y="257" class="head">MongoDB</text>
+    <text x="942" y="306" class="body">Mongoose models</text>
+    <text x="942" y="334" class="body">Role-scoped queries</text>
+    <text x="942" y="362" class="body">Persisted CRM data</text>
+    <text x="942" y="390" class="body">Activity &amp; notifications</text>
+    <text x="942" y="422" class="small">Database access stays server-side</text>
+  </g>
+
+  <path d="M324 235 C375 235 398 285 455 285" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="348" y="218" class="small">HTTPS REST</text>
+  <path d="M324 286 C385 286 394 420 455 420" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+  <text x="344" y="370" class="small">Socket.IO</text>
+  <path d="M324 470 C390 470 392 456 455 456" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#tealArrow)"/>
+  <text x="340" y="496" class="small">consented events</text>
+  <path d="M785 338h129" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="810" y="322" class="small">Mongoose</text>
+  <path d="M914 401 C860 540 760 550 680 490" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <text x="782" y="535" class="small">persist notification before private-room delivery</text>
+
+  <rect x="54" y="588" width="1092" height="34" rx="10" fill="#e2e8f0" opacity=".75"/>
+  <text x="75" y="610" class="small">Browser clients never connect to MongoDB. Workspace authentication and demo tracking use separate token/CSRF mechanisms.</text>
+</svg>
